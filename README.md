@@ -216,13 +216,18 @@ Wildcard (`*`) is not used — each origin must be explicitly listed.
 
 1. Push the repository to GitHub
 2. Import the project in [Vercel](https://vercel.com/)
-3. Set **Root Directory** to `frontend`
-4. Configure:
+3. Set **Root Directory** to `frontend` (click **Edit** next to Root Directory)
+4. Do **not** use `npm run dev` anywhere in Vercel. That is for local development only.
+5. Override settings if needed:
+   - **Install Command:** `npm install` (or leave blank)
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-5. Add environment variable:
-   - `VITE_API_URL` = `https://your-render-backend.onrender.com`
-6. Deploy
+   - **Development Command:** leave empty
+6. Add environment variable:
+   - `VITE_API_URL` = `https://your-render-backend.onrender.com` (no trailing slash)
+7. Deploy
+
+Open the Vercel URL in the browser. The UI is the frontend, not the Render URL.
 
 ---
 

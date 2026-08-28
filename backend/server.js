@@ -96,6 +96,15 @@ const tokenLimiter = rateLimit({
   },
 });
 
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Zerodha token generator API is running",
+    health: "/api/health",
+    generateToken: "POST /api/generate-token",
+  });
+});
+
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
     success: true,
